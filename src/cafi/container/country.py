@@ -4,17 +4,19 @@ from cafi.container.fun.country import load_active_countries
 
 @final
 class CountryCodes:
-    __slots__ = ("__codes",)
+    __slots__ = ("__codes", "_initialized")
     __instance: Self | None = None
+    _initialized: bool
 
     def __init__(self) -> None:
-        self.__codes = load_active_countries()
-        super().__init__()
+        if not self._initialized:
+            self.__codes = load_active_countries()
+            self._initialized = True
 
     def __new__(cls, *_args: str) -> Self:
-        if cls.__instance is not None:
-            return cls.__instance
-        cls.__instance = super().__new__(cls)
+        if cls.__instance is None:
+            cls.__instance = super().__new__(cls)
+            cls.__instance._initialized = False
         return cls.__instance
 
     def is_code(self, code: str) -> str:
