@@ -19,6 +19,9 @@ from cafi.container.fun.format import is_regex
 type _UrlStr = Annotated[HttpUrl, PlainSerializer(lambda val: str(val), return_type=str)]
 type _UuidStr = Annotated[UUID, PlainSerializer(lambda val: str(val), return_type=str)]
 
+_ID_PATTERN: Final = r"^[1-9][0-9]*$"
+type _IdStr = Annotated[str, Field(pattern=_ID_PATTERN)]
+
 
 # TODO define more types
 class AcrChaT(str, Enum):
@@ -71,7 +74,7 @@ class AcrDbEntry(BaseModel):
     )
 
 
-ACR_DB_KEYS: Final = TypeAdapter(list[Annotated[str, Field(pattern="^[1-9][0-9]*$")]])
+ACR_DB_KEYS: Final = TypeAdapter(list[_IdStr])
 
 
 @final
@@ -84,7 +87,7 @@ class AcrDbMinEntry(BaseModel):
 
 ACR_MIN_CON = TypeAdapter(list[AcrDbMinEntry])
 CCNO_DB_CON: Final = TypeAdapter(list[list[Annotated[str, Field(min_length=3)]]])
-CCNO_DB_KEYS: Final = TypeAdapter(list[Annotated[str, Field(pattern="^[1-9][0-9]*$")]])
+CCNO_DB_KEYS: Final = TypeAdapter(list[_IdStr])
 
 
 @final
