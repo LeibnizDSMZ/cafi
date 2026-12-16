@@ -1,3 +1,13 @@
+## v0.12.2 (2026-12-16)
+
+### Fix
+
+- **container**: guard CountryCodes reinit with _initialized flag
+
+### Refactor
+
+- **acr_db**: extract shared id string type into _IdStr alias
+
 ## v0.12.1 (2026-07-07)
 
 ### Fix
