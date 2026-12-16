@@ -1,4 +1,4 @@
 from typing import Final
 
-CURRENT_VER: Final[str] = "v0.12.1"
+CURRENT_VER: Final[str] = "v0.12.2"
 STABLE_VER: Final[str] = "main"
